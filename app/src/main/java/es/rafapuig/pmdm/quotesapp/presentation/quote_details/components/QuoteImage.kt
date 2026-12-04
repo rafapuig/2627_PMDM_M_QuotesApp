@@ -34,6 +34,7 @@ fun QuoteImage(
         modifier = modifier.aspectRatio(1f),
         contentAlignment = Alignment.Center
     ) {
+
         val density = LocalDensity.current
 
         val widthPx = with(density) {
@@ -86,7 +87,7 @@ fun QuoteImage(
 @Preview
 @Composable
 private fun QuoteImagePreview(
-    @PreviewParameter(QuoteParameterProvider::class, 2)
+    @PreviewParameter(QuoteParameterProvider::class, 1)
     quote: Quote
 ) {
     AsyncImageWithPreview {

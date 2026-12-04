@@ -7,5 +7,6 @@
     <string name="about">Acerca de ...</string>
     <string name="favorites">Favoritos</string>
     <string name="share">Compartir</string>
+    <string name="share_quote">Compartir cita</string>
 
 </resources>

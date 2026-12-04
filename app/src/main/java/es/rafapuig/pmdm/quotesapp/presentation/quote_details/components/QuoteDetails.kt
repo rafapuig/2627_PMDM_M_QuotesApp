@@ -7,10 +7,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -22,7 +24,9 @@ import es.rafapuig.pmdm.quotesapp.ui.theme.QuotesAppTheme
 @Composable
 fun QuoteDetails(
     quote: Quote,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onFavoriteClick: (Quote) -> Unit = {},
+    onShareClick: (Quote) -> Unit = {}
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -31,6 +35,13 @@ fun QuoteDetails(
             .padding(horizontal = 32.dp, vertical = 16.dp)
             .fillMaxSize()
     ) {
+
+        QuoteImage(
+            quote = quote,
+            modifier = modifier
+                .fillMaxWidth(.85f)
+                .clip(MaterialTheme.shapes.extraLarge)
+        )
 
         QuoteText(
             quoteText = quote.text,
@@ -44,9 +55,12 @@ fun QuoteDetails(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             FavoriteChip(
-                isFavorite = quote.isFavorite
+                isFavorite = quote.isFavorite,
+                onClick = { onFavoriteClick(quote) }
             )
-            ShareChip()
+            ShareChip(
+                onClick = { onShareClick(quote) }
+            )
         }
     }
 }
@@ -55,7 +69,9 @@ fun QuoteDetails(
 @Preview
 @Composable
 private fun QuoteDetailsPreview(
-    @PreviewParameter(QuoteParameterProvider::class)
+    @PreviewParameter(
+        QuoteParameterProvider::class, 1
+    )
     quote: Quote
 ) {
     QuotesAppTheme {

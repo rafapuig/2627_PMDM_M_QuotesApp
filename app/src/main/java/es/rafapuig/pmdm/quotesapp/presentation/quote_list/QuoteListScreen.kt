@@ -1,0 +1,31 @@
+package es.rafapuig.pmdm.quotesapp.presentation.quote_list
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.paint
+import androidx.compose.ui.tooling.preview.Preview
+import es.rafapuig.pmdm.quotesapp.presentation.quote_list.components.QuotesTopAppBar
+import es.rafapuig.pmdm.quotesapp.ui.theme.QuotesAppTheme
+
+@Composable
+fun QuoteListScreen(modifier: Modifier = Modifier) {
+    Scaffold(
+        topBar = {
+            QuotesTopAppBar()
+        }
+    ) { innerPadding ->
+        Box(modifier = Modifier.padding(innerPadding))
+    }
+
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun QuoteListScreenPreview() {
+    QuotesAppTheme(darkTheme = true) {
+        QuoteListScreen()
+    }
+}
