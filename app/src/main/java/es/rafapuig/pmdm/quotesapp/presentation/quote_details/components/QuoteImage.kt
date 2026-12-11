@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImagePainter
 import coil3.compose.SubcomposeAsyncImage
+import coil3.compose.SubcomposeAsyncImageContent
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import es.rafapuig.pmdm.quotesapp.domain.model.Quote
@@ -74,10 +75,7 @@ fun QuoteImage(
                 }
 
                 is AsyncImagePainter.State.Success -> {
-                    Image(
-                        painter = painter,
-                        contentDescription = null
-                    )
+                    SubcomposeAsyncImageContent()
                 }
             }
         }

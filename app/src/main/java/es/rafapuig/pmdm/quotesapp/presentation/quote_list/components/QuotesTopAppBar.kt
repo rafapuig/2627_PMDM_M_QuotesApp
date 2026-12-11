@@ -11,6 +11,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import es.rafapuig.pmdm.quotesapp.R
+import es.rafapuig.pmdm.quotesapp.ui.theme.QuotesAppTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -47,5 +48,9 @@ fun QuotesTopAppBar(
 @Preview
 @Composable
 private fun QuotesTopAppBarPreview() {
-    QuotesTopAppBar()
+    QuotesAppTheme(darkTheme = true) {
+        QuotesTopAppBar(
+            toggleFavorite = false
+        )
+    }
 }
