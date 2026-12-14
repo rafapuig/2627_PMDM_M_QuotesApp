@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "es.rafapuig.pmdm.quotesapp"
+    namespace = "es.alvespmon.pmdm.quotesapp"
     compileSdk {
         version = release(37)
     }
